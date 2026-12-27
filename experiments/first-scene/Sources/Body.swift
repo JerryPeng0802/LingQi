@@ -4,11 +4,11 @@ import CoreGraphics
 extension Brush {
     func character(_ p: Pose, _ actor: Actor) {
         let r = actor.rig
+        hairBack(p,r)
         c.saveGState()
         // Close the lower silhouette behind the edge while the head leads.
         let slope = 0.55 * p.peek
         c.concatenate(.init(a:1,b:0,c:-slope,d:1,tx:120*slope,ty:0))
-        hairBack(p,r)
         group(150 + p.shift, 0) {
             group(-16,0,angle:0.026) { boot(far:true) }
             group(17,0,angle:0.009,sx:-1) { boot(far:false) }
@@ -19,7 +19,7 @@ extension Brush {
             group(p.lean + p.peek*17, p.breathing,angle: -p.peek*0.018) {
                 bodice(p,r)
                 let bookY = 220 + (1 - p.book)*45 - 5*p.read
-                let bookX = -17*(1-p.book)
+                let bookX = -17*(1-p.book) - 29*p.peek
                 let span = 25 + 28*p.book
                 let wave = p.guardHand
                 let flick = sin(2 * .pi * p.page / 4.8)
@@ -27,7 +27,7 @@ extension Brush {
                     group(0,0,sx:side) {
                         let w = side == 1 ? wave : 0
                         let reach = max(0,p.grip*side)
-                        let x = mix(mix(span + side*bookX, 67, w), 35, reach)
+                        let x = mix(mix(span + side*bookX, 67, w), 36, reach)
                         let y = mix(mix(bookY + (side == 1 ? flick*2.0 : 0), 98, w), 177, reach)
                         sleeve(to: CGPoint(x:x, y:y), wave: w, rig: r)
                     }
@@ -39,7 +39,7 @@ extension Brush {
                     group(0,0,sx:side) {
                         let w = side == 1 ? wave : 0
                         let reach = max(0,p.grip*side)
-                        let x = mix(mix(span + side*bookX, 67, w), 35, reach)
+                        let x = mix(mix(span + side*bookX, 67, w), 36, reach)
                         let y = mix(mix(bookY + (side == 1 ? flick*2.0 : 0), 98, w), 177, reach)
                         group(x,y,angle:0.17 - 0.52*w + 0.8*reach) { hand(open:w) }
                     }

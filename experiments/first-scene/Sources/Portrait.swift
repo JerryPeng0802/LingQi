@@ -5,7 +5,7 @@ extension Brush {
     func hairBack(_ p: Pose, _ rig: Actor.Rig) {
         let h = p.headCenter
         group(h.x, h.y, angle: p.tilt*0.32) {
-            c.concatenate(CGAffineTransform(a: 1,b: 0,c: p.hair/222,d: 1,tx: 0,ty: 0))
+            c.concatenate(CGAffineTransform(a: 1,b: 0,c: p.hair/222 - 0.29*p.peek,d: 1,tx: 0,ty: 0))
             grad("M -42 -6 C -44 -63 39 -72 44 -9 C 49 50 43 95 68 136 C 86 170 74 209 53 217 Q 64 201 59 191 C 56 216 43 232 26 234 L 33 217 Q 3 234 -26 225 L -21 232 Q -55 220 -61 185 Q -62 206 -51 212 C -87 202 -82 157 -64 130 C -41 93 -49 31 -42 -6 Z",rig.hair,"127276",ink,1.8)
             path("M 23 -22 C 49 29 27 65 60 131 C 70 154 72 178 61 194 C 66 159 42 143 37 113 Q 29 167 49 192 C 1 157 22 41 23 -22 Z","285363")
             path("M -38 -11 C -59 33 -29 84 -62 137 C -83 169 -78 194 -64 202 C -81 168 -53 156 -49 125 Q -51 161 -36 170 C -61 116 -15 45 -38 -11 Z","356374")

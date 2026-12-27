@@ -48,7 +48,7 @@ func preview(_ actors: [Actor], to dir: URL) throws {
         b.group(x,81,sx:0.70,sy:0.70) {
             b.group(-150,0) { b.character(motion.pose,a) }
         }
-        b.label(["循行阅读","停手，抬眼","轻抚后眯眼","合书，回应结果"][k],x:x,y:476,size:19,weight:"Medium",centered:true)
+        b.label(["低头读书","停手，抬眼","轻抚后眯眼","合书，回应结果"][k],x:x,y:476,size:19,weight:"Medium",centered:true)
         b.label(["01.00 s","02.23 s","03.83 s","08.27 s"][k],x:x,y:505,size:14,fill:"276964",centered:true,face:"Menlo")
         frame.render(motion.pose,actor:a)
         precondition(frame.painted(motion.pose.headCenter) && !frame.painted(.init(x:0,y:0)))

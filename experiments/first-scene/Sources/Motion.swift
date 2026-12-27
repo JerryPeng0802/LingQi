@@ -34,7 +34,7 @@ struct Edge {
         let trial = ramp(1.5, 2.06, t) - ramp(2.06, 2.42, t)
         let lean = ramp(2.32, 3.2, t) - ramp(4.55, 5.3, t)
         let grip = ramp(2.53, 3.1, t) - ramp(4.44, 4.95, t)
-        return (side * (267 * hidden - 88 * trial - 102 * lean),
+        return (side * (267 * hidden - 68 * trial - 102 * lean),
                 -side * (0.66 * trial + lean), -side * grip)
     }
 }
