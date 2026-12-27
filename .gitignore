@@ -14,3 +14,23 @@
 # Local logs and caches
 *.log
 .cache/
+
+# LingQi prototype
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.pem
+*.mobileprovision
+# User assets and third-party runtime files stay outside the source tree.
+.local/
+*.moc3
+*.cmo3
+*.can3
+*.psd
+*.dylib
+*.framework/
+*.app/
+*.zip
+*.dmg
+__pycache__/
