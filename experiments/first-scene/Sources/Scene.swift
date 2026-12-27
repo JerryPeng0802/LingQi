@@ -57,7 +57,7 @@ struct Scene {
     private(set) var job = Job.reading, beat: Beat?
     private(set) var hearts = 0, pokes = 0
     private var lastPoke = -Double.infinity, burstStart = -Double.infinity
-    private var nextNuzzle = false
+    private var nextNuzzle = false, contactStart = 0.0
 
     init(_ actor: Actor) { self.actor = actor }
 
@@ -99,7 +99,8 @@ struct Scene {
         alert = 0; comfort = 0; pokes = 0; lastPoke = -.infinity
     }
     mutating func poke() {
-        if now - lastPoke >= 3 { burstStart = now; pokes = 0 }
+        let newBurst = now - lastPoke >= 3
+        if newBurst { burstStart = now; pokes = 0 }
         lastPoke = now
         pokes = min(3, pokes + 1)
         alert = min(1, alert + actor.personality.sensitivity)
@@ -107,7 +108,7 @@ struct Scene {
         let touch: Touch = pokes == 3 && actor.resolve("guard") == "guard"
             ? .guardHand : (pokes > 1 || alert > 0.56 ? .glance : .poke)
         // Repeated taps update mood, never enqueue or restart the same beat.
-        guard now - burstStart <= 3, beat?.touch != touch || beat == nil else { return }
+        guard now - burstStart <= 3, newBurst || beat?.touch != touch else { return }
         perform(touch, duration: 1.05)
     }
     mutating func stroke() {
@@ -117,6 +118,9 @@ struct Scene {
         nextNuzzle.toggle()
     }
     private mutating func perform(_ touch: Touch, duration: Double) {
+        if beat == nil { contactStart = now }
+        // Alternating gestures may blend, but must release the body for task results.
+        guard now - contactStart <= 3.2 else { return }
         beat = Beat(touch: touch, started: now, end: now + duration,
                     bookOpen: beat?.bookOpen ?? (job == .reading || job == .approval))
     }

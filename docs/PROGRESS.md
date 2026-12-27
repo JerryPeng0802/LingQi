@@ -5,4 +5,6 @@
 
 ### Git 版本管理
 
-已在 `main` 创建首次提交 `261917a`，保留立项书原文。用 `git status -sb` 检查本地改动，用 `git log --oneline -5` 查看近期提交。已验证本机能够通过 SSH 连接 GitHub。首次检查时，目标仓库 `JerryPeng0802/LingQi` 尚不可用，首次推送前需先创建或确认该仓库。
+已在 `main` 创建首次提交 `261917a`，保留立项书原文。`origin` 指向公开仓库 [JerryPeng0802/LingQi](https://github.com/JerryPeng0802/LingQi)，SSH 推送预检通过。用 `git status -sb` 检查本地改动，用 `git log --oneline -5` 查看近期提交。
+
+首次同步前运行 `make test`，离线模拟回归通过，涵盖合成手势、任务状态切换、动作衔接和探头几何。尚未据此验证系统点击穿透或实机性能。后续提交前请核对文件清单，排除私人数据、未核权素材及构建产物。
