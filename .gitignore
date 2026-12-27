@@ -1,8 +1,15 @@
-# macOS
+# macOS and local builds
 .DS_Store
 ._*
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.app/
+*.dmg
 
-# Local environment and credentials
+# Local data and credentials
+.local/
 .env
 .env.*
 !.env.example
@@ -10,27 +17,17 @@
 *.key
 *.p12
 *.p8
-
-# Local logs and caches
-*.log
-.cache/
-
-# LingQi prototype
-.build/
-.swiftpm/
-DerivedData/
-*.xcuserstate
 *.pem
 *.mobileprovision
-# User assets and third-party runtime files stay outside the source tree.
-.local/
+*.log
+.cache/
+__pycache__/
+
+# Local art sources, model packages and runtime binaries
 *.moc3
 *.cmo3
 *.can3
 *.psd
 *.dylib
 *.framework/
-*.app/
 *.zip
-*.dmg
-__pycache__/
